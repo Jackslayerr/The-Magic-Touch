@@ -53,19 +53,17 @@ public class LevelFourMap extends Map {
     public ArrayList<EnhancedMapTile> loadEnhancedMapTiles() {
         ArrayList<EnhancedMapTile> enhancedMapTiles = new ArrayList<>();
 
-        // Vine Sprout
-        VineSprout vineSprout1 = new VineSprout(
-            getMapTile(3, 96).getLocation().subtractY(16)
+        Battery battery1 = new Battery(
+            getMapTile(3, 94).getLocation().subtractY(0)
         );
 
-        enhancedMapTiles.add(vineSprout1);
+        enhancedMapTiles.add(battery1);
 
-        // Burnable Vine
-        BurnableVine burnableVine1 = new BurnableVine(
-            getMapTile(5, 96).getLocation().subtractY(143)
+        BatteryBlock batteryBlock1 = new BatteryBlock(
+            getMapTile(5, 96).getLocation()
         );
-
-        enhancedMapTiles.add(burnableVine1);
+        
+        enhancedMapTiles.add(batteryBlock1);
 
         // Electric Zap Spawner 
         // ElectricZapSpawner electricZapSpawner1 = new ElectricZapSpawner(
