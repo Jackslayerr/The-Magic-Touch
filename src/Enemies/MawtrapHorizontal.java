@@ -19,7 +19,8 @@ public class MawtrapHorizontal extends Enemy {
     private int hitBoxTimer = 0;
 
     private static final int FRAME_WIDTH = 96;
-    private static final int FRAME_HEIGHT = 32;
+    private static final float SCALE = 1.5f;
+    private static final int FRAME_HEIGHT = 36;
 
     private static final int EMERGING_DAMAGE = 5;
     private static final int ATTACK_DAMAGE = 15;
@@ -94,8 +95,8 @@ public class MawtrapHorizontal extends Enemy {
         );
 
         FrameBuilder builder = new FrameBuilder(image, duration)
-            .withScale(2)
-            .withBounds(6, 0, 84, 32);
+            .withScale(SCALE)
+            .withBounds(6, 2, 84, 32);
 
         // Flip so the roots face the spawner
         if (!facesRight) {

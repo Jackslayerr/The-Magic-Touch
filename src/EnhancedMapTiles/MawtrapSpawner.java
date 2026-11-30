@@ -66,8 +66,11 @@ public class MawtrapSpawner extends EnhancedMapTile {
 
     private void spawnMawtrap() {
 
-        int mawtrapX = Math.round(getX());
-        int mawtrapY = Math.round(getY()) - 192;
+        // Mawtrap is displayed at 1.5x scale: 54 x 144 pixels.
+        // Spawner is 48 pixels wide, so center the Mawtrap on it
+        // and sit its base on top of the spawner.
+        int mawtrapX = Math.round(getX()) - 3;
+        int mawtrapY = Math.round(getY()) - 144;
 
         Mawtrap mawtrap = new Mawtrap(
             new Point(mawtrapX, mawtrapY),

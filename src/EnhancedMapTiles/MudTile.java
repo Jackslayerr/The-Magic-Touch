@@ -35,7 +35,7 @@ public class MudTile extends EnhancedMapTile {
         return new HashMap<String, Frame[]>() {{
                 put("DEFAULT", new Frame[] {
                     new FrameBuilder(spriteSheet.getSprite(0, 0), 15)
-                            .withScale(2)
+                            .withScale(1.5f)
                             .withBounds(0, 0, 32, 32)
                             .build()
                 });
