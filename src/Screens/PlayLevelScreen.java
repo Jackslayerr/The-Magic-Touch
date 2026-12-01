@@ -1,5 +1,8 @@
 package Screens;
 
+import java.awt.FontMetrics;
+import java.awt.RenderingHints;
+
 import Engine.*;
 import Game.GameState;
 import Game.ScreenCoordinator;
@@ -44,6 +47,11 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
     public static int timerFrames = 420;
     public static boolean timerRunning = false;
 
+    //Battery Timer Variables
+
+    public static int batteryTimerFrames = 300;
+    public static boolean batteryTimerRunning = false;
+
     // Health bar animation
     private int healthBarAnimationTimer = 0;
 
@@ -75,6 +83,9 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
         // Timer at 0 on start up
         timerFrames = 420;
         timerRunning = false;
+
+        batteryTimerFrames = 300;
+        batteryTimerRunning = false;
 
         // NOTE: levelClearedScreen is created in onLevelCompleted(), not here.
         // Its constructor sets the next level's checkpoint index, so building it at
@@ -143,6 +154,10 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
                     timerFrames--;
                 }
 
+                if (batteryTimerRunning) {
+                    batteryTimerFrames--;
+                }
+
                 break;
 
             case LEVEL_COMPLETED:
@@ -194,6 +209,37 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
                     timerRunning = false;
                     timerFrames = 420;
                 }
+
+                if (batteryTimerFrames != 0 && batteryTimerRunning == true) {
+                    Graphics2D g = graphicsHandler.getGraphics();
+                    g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                    g.setFont(new Font("Arial", Font.BOLD, 30));
+
+                    int totalMs = batteryTimerFrames * 1000 / 60;
+                    String text = (totalMs / 1000) + "." + String.format("%03d", totalMs % 1000);
+
+                    FontMetrics fm = g.getFontMetrics();
+                    int textW = fm.stringWidth(text);
+                    int pad = 10;
+                    int boxX = 420 - pad;
+                    int boxY = 50 - fm.getAscent() - pad / 2;
+                    int boxW = textW + pad * 2;
+                    int boxH = fm.getHeight() + pad;
+
+                    // backing box
+                    g.setColor(new Color(0, 0, 0, 170));
+                    g.fillRoundRect(boxX, boxY, boxW, boxH, 12, 12);
+                    g.setColor(Color.WHITE);
+                    g.drawRoundRect(boxX, boxY, boxW, boxH, 12, 12);
+
+                    // text turns red in the last 2 seconds
+                    g.setColor(totalMs < 2000 ? new Color(255, 80, 80) : Color.WHITE);
+                    g.drawString(text, 420, 50);
+                }else if (batteryTimerFrames == 0 && batteryTimerRunning == true) {
+                    batteryTimerRunning = false;
+                    batteryTimerFrames = 300;
+                }
+
                 // Draw existing damage flash over gameplay
                 drawDamageFlash(graphicsHandler);
                 break;
