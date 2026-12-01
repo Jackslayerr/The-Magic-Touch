@@ -7,7 +7,7 @@ public class CheckpointManager {
     ArrayList<Point> checkPointLists = new ArrayList<>();
     // Change This For Testing
 
-    static int currentIndex = 2;
+    static int currentIndex = 0;
 
     private CheckpointManager() {
         checkPointLists.add(new Point(144.0f, 768.0f)); // Level 1 Start, Index 0
