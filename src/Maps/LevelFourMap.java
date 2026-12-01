@@ -23,9 +23,14 @@ public class LevelFourMap extends Map {
     public ArrayList<Enemy> loadEnemies() {
         ArrayList<Enemy> enemies = new ArrayList<>();
 
+        Maldor maldor = new Maldor(
+                getMapTile(18, 96).getLocation().subtractY(25),
+                Direction.LEFT
+        );
+        enemies.add(maldor);
         // Poison Spore Plant
         SporePlant sporePlant1 = new SporePlant(
-            getMapTile(19, 95).getLocation()
+            getMapTile(25, 95).getLocation()
         );
 
         enemies.add(sporePlant1);
