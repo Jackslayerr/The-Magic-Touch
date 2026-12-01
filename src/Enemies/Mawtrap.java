@@ -18,14 +18,15 @@ public class Mawtrap extends Enemy {
 
     private int hitBoxTimer = 0;
 
-    private static final int FRAME_WIDTH = 32;
+    private static final int FRAME_WIDTH = 36;
     private static final int FRAME_HEIGHT = 96;
+    private static final float SCALE = 1.5f;
 
     private static final int EMERGING_DAMAGE = 5;
     private static final int ATTACK_DAMAGE = 15;
     private static final int RETRACTING_DAMAGE = 5;
 
-    private static final int HIDDEN_TIME = 5;
+    private static final int HIDDEN_TIME = 60;
     private static final int EMERGE_TIME = 25;
     private static final int ATTACK_TIME = 180;
     private static final int RETRACT_TIME = 25;
@@ -92,8 +93,8 @@ public class Mawtrap extends Enemy {
         );
 
         FrameBuilder builder = new FrameBuilder(image, duration)
-            .withScale(2)
-            .withBounds(6, 0, 20, 96);
+            .withScale(SCALE)
+            .withBounds(8, 0, 20, 96);
 
         if (!facesRight) {
             builder.withImageEffect(ImageEffect.FLIP_HORIZONTAL);

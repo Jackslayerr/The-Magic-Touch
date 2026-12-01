@@ -50,17 +50,17 @@ public class MawtrapHorizontalSpawner extends EnhancedMapTile {
     private void spawnMawtrap() {
 
         // Spawner is displayed at 3x scale: 48 x 48 pixels.
-        // Mawtrap is displayed at 2x scale: 192 x 64 pixels.
+        // Mawtrap is displayed at 1.5x scale: 144 x 54 pixels.
 
         int mawtrapX;
-        int mawtrapY = Math.round(getY()) - 8;
+        int mawtrapY = Math.round(getY()) - 3;
 
         if (facesRight) {
             // Extend outward from the right side of the spawner
             mawtrapX = Math.round(getX()) + 48;
         } else {
             // Extend outward from the left side of the spawner
-            mawtrapX = Math.round(getX()) - 192;
+            mawtrapX = Math.round(getX()) - 144;
         }
 
         MawtrapHorizontal mawtrap = new MawtrapHorizontal(
