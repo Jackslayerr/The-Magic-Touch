@@ -8,6 +8,7 @@ import GameObject.Rectangle;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.awt.geom.AffineTransform;
 
 // This class represents the map's camera.
 public class Camera extends Rectangle {
@@ -50,6 +51,18 @@ public class Camera extends Rectangle {
     // Assign the background image
     public void setBackgroundImage(BufferedImage backgroundImage) {
         this.backgroundImage = backgroundImage;
+    }
+
+    private float zoom = 1f;   // 1 = normal, 0.5 = shows twice as much
+
+    public void setZoom(float zoom) {
+        this.zoom = zoom;
+        int viewW = (int) (ScreenManager.getScreenWidth() / zoom);
+        int viewH = (int) (ScreenManager.getScreenHeight() / zoom);
+        this.width = viewW / tileWidth;
+        this.height = viewH / tileHeight;
+        this.leftoverSpaceX = viewW % tileWidth;
+        this.leftoverSpaceY = viewH % tileHeight;
     }
 
     // Gets the tile index that the camera's x and y values are currently on
@@ -185,11 +198,21 @@ public class Camera extends Rectangle {
                     backgroundHeight
             );
         }
+        Graphics2D g2 = graphicsHandler.getGraphics();   // check the actual accessor name
+        AffineTransform old = g2.getTransform();
+        g2.scale(zoom, zoom);
 
-        // Draw map tiles and entities over the background
         drawMapTiles(graphicsHandler);
         drawMapEntities(graphicsHandler);
+        
+
+        g2.setTransform(old);   // so HUD and menus aren't scaled
+
+        // Draw map tiles and entities over the background
+       
     }
+
+    public float getZoom() { return zoom; }
 
     // Draw visible map tiles to the screen
     public void drawMapTiles(GraphicsHandler graphicsHandler) {
