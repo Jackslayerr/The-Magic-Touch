@@ -19,7 +19,7 @@ import java.util.HashMap;
 
 
 public class WheelEnemy extends Enemy {
-    private float gravity = 0.5f;
+    private float gravity = 10f;
     private float movementSpeed = 4.0f;
     private Direction startFacingDirection;
     private Direction facingDirection;
@@ -28,6 +28,8 @@ public class WheelEnemy extends Enemy {
     public WheelEnemy(Point location, Direction facingDirection) {
         super(location.x, location.y, new SpriteSheet(ImageLoader.load("WheelEnemy.png"), 24, 20), "ROLL_LEFT");
         this.startFacingDirection = facingDirection;
+        // keep rolling even when it is off screen
+        setIsUpdateOffScreen(true);
         this.initialize();
     }
 
@@ -105,19 +107,19 @@ public class WheelEnemy extends Enemy {
             put("ROLL_LEFT", new Frame[] {
                     new FrameBuilder(spriteSheet.getSprite(0, 0), 2)
                             .withScale(3)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 1), 2)
                             .withScale(3)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 2), 2)
                             .withScale(3)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 3), 2)
                             .withScale(3)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build()
             });
 
@@ -125,22 +127,22 @@ public class WheelEnemy extends Enemy {
                     new FrameBuilder(spriteSheet.getSprite(0, 0), 2)
                             .withScale(3)
                             .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 1), 2)
                             .withScale(3)
                             .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 2), 2)
                             .withScale(3)
                             .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build(),
                     new FrameBuilder(spriteSheet.getSprite(0, 3), 2)
                             .withScale(3)
                             .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
-                            .withBounds(2, 4, 20, 17)
+                            .withBounds(2, 4, 20, 16)
                             .build()
 
             });

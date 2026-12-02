@@ -109,7 +109,9 @@ public class Fireball extends Enemy {
                             || enemy instanceof badOrb
                             || enemy instanceof StoneGolem
                             || enemy instanceof Mawtrap
-                            || enemy instanceof MawtrapHorizontal) {
+                            || enemy instanceof MawtrapHorizontal
+                            || enemy instanceof WheelEnemy
+                            || enemy instanceof GiantWheelEnemy) {
 
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;
@@ -149,7 +151,9 @@ public class Fireball extends Enemy {
                             || enemy instanceof SnowBallBoss
                             || enemy instanceof LavaSlime
                             || enemy instanceof ElectricZap
-                            || enemy instanceof badOrb) {
+                            || enemy instanceof ElectricZapDown
+                            || enemy instanceof badOrb
+                            || enemy instanceof GiantWheelEnemy) {
 
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;

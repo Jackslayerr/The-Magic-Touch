@@ -118,6 +118,20 @@ public class Torch extends NPC {
             } else if (id == 14) {
                 Puzzle.getRidOfTiles(157, 157, 35, 38, map);
                 puzzleDone = true;
+            } else if (id == 15) {
+                Puzzle.getRidOfTiles(101, 104, 56, 56, map);
+                puzzleDone = true;
+            } else if (id == 16) {
+                Puzzle.getRidOfTiles(101, 104, 55, 55, map);
+                puzzleDone = true;
+            } else if (id == 17) {
+                Puzzle.getRidOfTiles(243, 243, 49, 52, map);
+                Puzzle.addTiles(243, 243, 49, 52, 12, map);
+                puzzleDone = true;
+            } else if (id == 18) {
+                Puzzle.getRidOfTiles(253, 253, 48, 51, map);
+                Puzzle.addTiles(253, 253, 48, 51, 12, map);
+                puzzleDone = true;
             }
 
         }

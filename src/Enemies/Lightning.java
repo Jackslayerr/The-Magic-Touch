@@ -43,7 +43,7 @@ public class Lightning extends Enemy {
                 if (enemy != this) {
                     if (enemy instanceof DragonEnemy) {
                         ((DragonEnemy) enemy).takeDamage(0.3f);
-                    } else if (enemy instanceof Mawtrap || enemy instanceof MawtrapHorizontal) {
+                    } else if (enemy instanceof Mawtrap || enemy instanceof MawtrapHorizontal || enemy instanceof WheelEnemy || enemy instanceof GiantWheelEnemy) {
                         //nothing
                     } else {
                         enemy.setMapEntityStatus(MapEntityStatus.REMOVED);
