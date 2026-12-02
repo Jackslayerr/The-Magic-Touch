@@ -118,7 +118,7 @@ public class CutsceneScreen extends Screen {
             "cutscene-level5-2.png",
             "cutscene-level5-3.png",
             "cutscene-level5-4.png",
-            "cutscene-level5-5.png"
+            "cutscene-level5-5.png",
         },
 
         // LEVEL 6 - FINAL CUTSCENES
@@ -271,33 +271,28 @@ public class CutsceneScreen extends Screen {
 
             // Scene 3 - The Return of Bonwold
             "A warrior manifests, the spirit of Bonwold " + 
-            "'After all these years, the  " +
+            "'After all these years, the orb of salvation " +
             "has returned. Thank you, young hero.'",
 
             // Scene 4 - The Last Two Orbs
-            "Long ago, I could only divide the orb of door and scatter " +
+            "Long ago, I could only divide the orb of doom and scatter " +
             "its fragments. I could never truly destroy it. " +
             "The orb of salvation holds the four elements that you earned" +
             "What are you going to do?",
 
             // Scene 5 - The Final Release
-            "You raise both orbs toward the heavens. Their powers " +
-            "collide in a blinding explosion of light. The purple " +
-            "orb fractures into countless jagged pieces, while the " +
-            "rainbow orb bursts into brilliant elemental fragments. " +
-            "Fire, ice, lightning, and nature spiral across the sky " +
-            "before fading into the light. At last, Malodor's " +
+            "You make your decision and let the powers collide and" +
+            "the pieces of both the orbs scattered to the skies At last, Malodor's " +
             "darkness is destroyed. The kingdom is free!",
 
             // Scene 6 - A New Beginning
-            "The darkness has lifted. The curse is broken, and " +
-            "the kingdom can finally begin to heal. Peace has " +
-            "returned to the land. Bonwold: You have proven " +
-            "yourself a true hero. Remember, true power does not " +
-            "come from the magic we possess, but from how we " +
-            "choose to use it. And so, the legend of Bonwold " +
+            "The darkness has lifted and " +
+            "the kingdom can finally begin to heal. " +
+            "True power does not come from the magic we possess, " +
+            "but from how we choose to use it. "+
+            "And so, the legend of Bonwold " +
             "lives on alongside the story of a young adventurer " +
-            "who saved the kingdom."
+            "who saved the kingdom. "
         }
     };
 
