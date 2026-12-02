@@ -48,6 +48,7 @@ public class Fireball extends Enemy {
 
         hitSound = new SoundEffect();
         hitSound.load("/Audio/FIREBALL_HIT_THING.wav");
+        hitSound.play();
 
         if (direction == Direction.LEFT) {
             currentAnimationName = fromPlayer ? "LEFT" : "LEFT_LAVA";
