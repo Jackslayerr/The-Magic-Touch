@@ -59,6 +59,7 @@ public abstract class Player extends GameObject {
 
     protected SoundEffect jumpSound;
     protected SoundEffect hurtSound;
+    protected SoundEffect earthSound;
 
     protected ArrayList<PlayerListener> listeners = new ArrayList<>();
 
@@ -99,6 +100,9 @@ public abstract class Player extends GameObject {
 
         hurtSound = new SoundEffect();
         hurtSound.load("/Audio/DAMAGE_OW.wav");
+
+        earthSound = new SoundEffect();
+        earthSound.load("/Audio/Earf.wav");
     }
 
     public void setFrozen(boolean frozen) {
@@ -288,7 +292,11 @@ public abstract class Player extends GameObject {
     }
 
     // player JUMPING state logic
+
     public void playerJumping(float multiplier) {
+        playerJumping(multiplier, true);
+    }
+    public void playerJumping(float multiplier, boolean playJumpSound) {
 
 
         if (frozen) {
@@ -305,7 +313,7 @@ public abstract class Player extends GameObject {
             airGroundState = AirGroundState.AIR;
             jumpForce = jumpHeight * multiplier;
 
-            if (jumpSound != null) {
+            if (playJumpSound && jumpSound != null) {
                 jumpSound.play();
             }
 
@@ -752,6 +760,7 @@ public abstract class Player extends GameObject {
             earthAnimationTimer = 15;
 
             ((Cat) this).playEarthAnimation();
+            earthSound.play();
         }
     }
 

@@ -20,6 +20,7 @@ import Players.Cat;
 import java.awt.image.BufferedImage;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.Font;
 
 public class PlayLevelScreen extends Screen implements PlayerListener {
@@ -111,6 +112,12 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
             case 3:
                 backgroundMusic.loadMusic("/Audio/SHEEP_ANTHEM.wav");
                 break;
+            case 4:
+                backgroundMusic.loadMusic("/Audio/Density.wav");
+                break;
+            case 5:
+                backgroundMusic.loadMusic("/Audio/RealMagic.wav");
+                break;
             default:
                 backgroundMusic.loadMusic("/Audio/The_Magic_Touch.wav");
                 break;
@@ -118,6 +125,13 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
 
         backgroundMusic.play();
         backgroundMusic.loop();
+        if (level instanceof LevelFiveMap) {
+            float zoom = 0.75f;
+            level.setAdjustCamera(false);
+            level.getCamera().setX(336);
+            level.getCamera().setY(level.getEndBoundY() - ScreenManager.getScreenHeight() / zoom);
+            level.getCamera().setZoom(zoom);
+        }
     }
 
     @Override
@@ -176,7 +190,12 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
                 // Camera now draws the scrolling background
                 map.draw(graphicsHandler);
 
+                Graphics2D g2 = graphicsHandler.getGraphics();
+                AffineTransform old = g2.getTransform();
+                float z = map.getCamera().getZoom();
+                g2.scale(z, z);
                 player.draw(graphicsHandler);
+                g2.setTransform(old);
 
                 // Draw health HUD above the game world
                 drawHealthBar(graphicsHandler);

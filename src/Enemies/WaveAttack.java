@@ -43,6 +43,7 @@ public class WaveAttack extends Enemy {
 
         waveSound = new SoundEffect();
         waveSound.load("/Audio/WET.wav");
+        waveSound.play();
         // Grabs map npcs
         facingDirection = player.getFacingDirection();
         if (facingDirection == Direction.RIGHT) {
@@ -70,10 +71,6 @@ public class WaveAttack extends Enemy {
             for (Enemy enemy : enemies) {
                 if (fromPlayer && this.intersects(enemy) && this != enemy) {
                     if (enemy instanceof LavaMonster) { // Lava Monster dies on impact
-                        if (waveSound != null) {
-                            waveSound.play();
-                            hasPlayedSound = true;// Play impact sound when hitting walls/blocks
-                        }
                         enemy.setMapEntityStatus(MapEntityStatus.REMOVED);
                         System.out.println("PLAYER WAVE DEFEATED LAVA MONSTER!");
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
@@ -82,18 +79,11 @@ public class WaveAttack extends Enemy {
                     }
                     if (enemy instanceof GolemBoulder) {
                         ((GolemBoulder) enemy).reflect();
-                        if (waveSound != null) {
-                            waveSound.play();
-                        }
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;
                     }
 
                     if (enemy instanceof LavaSlime) { // Lava Slime replaced by magma block
-                        if (waveSound != null) {
-                            waveSound.play();
-                            hasPlayedSound = true; // Play impact sound when hitting walls/blocks
-                        }
                         enemy.setMapEntityStatus(MapEntityStatus.REMOVED);
 
                         MagmaBlock magmaBlock = new MagmaBlock(enemy.getLocation());
@@ -105,10 +95,6 @@ public class WaveAttack extends Enemy {
                         break;
                     }
                     else if (enemy.canBePushed && !(enemy instanceof StoneGolem)) {
-                        if (waveSound != null && !hasPlayedSound) {
-                            waveSound.play();
-                            hasPlayedSound = true;// Play impact sound when hitting walls/blocks
-                        }
                         // OTHER ENEMIES GET PUSHED BACK
 
 

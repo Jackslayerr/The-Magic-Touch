@@ -8,6 +8,7 @@ import java.util.HashMap;
 
 import Builders.FrameBuilder;
 import Engine.GraphicsHandler;
+import Engine.SoundEffect;
 import Engine.ImageLoader;
 import GameObject.Frame;
 import GameObject.SpriteSheet;
@@ -19,11 +20,15 @@ public class Lightning extends Enemy {
     ArrayList<Enemy> enemies;
     int existenceFrames = 20;
     private Direction facingDirection;
+    private SoundEffect sound;
 
     public Lightning(Point playerLocation, Map map, Player player) {
         super(playerLocation.x, playerLocation.y, new SpriteSheet(ImageLoader.load("thunderCloud.png"), 64, 160), player.getFacingDirection() == Direction.RIGHT ? "BOLT_RIGHT" : "BOLT_LEFT");
         this.playerLocation = playerLocation;
         enemies = map.getEnemies();
+        sound = new SoundEffect();
+        sound.load("/Audio/Lightning.wav");
+        sound.play();
         initialize();
     }
 

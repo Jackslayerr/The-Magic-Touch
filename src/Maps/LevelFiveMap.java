@@ -16,7 +16,7 @@ public class LevelFiveMap extends Map {
     public LevelFiveMap() {
         super("level_five_map.txt", new BossTileset());
         // this.playerStartPosition = CheckpointManager.getInstance().getCheckPoint();
-        this.playerStartPosition = getMapTile(1, 198).getLocation();
+        this.playerStartPosition = getMapTile(16, 198).getLocation();
     }
 
     @Override
@@ -30,7 +30,8 @@ public class LevelFiveMap extends Map {
     public ArrayList<EnhancedMapTile> loadEnhancedMapTiles() {
         ArrayList<EnhancedMapTile> enhancedMapTiles = new ArrayList<>();
 
-
+        FloorSpikes floorSpikes = new FloorSpikes(getMapTile(8, 198).getLocation());
+        enhancedMapTiles.add(floorSpikes);
         return enhancedMapTiles;
     }
 
