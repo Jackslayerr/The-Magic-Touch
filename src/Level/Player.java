@@ -756,7 +756,7 @@ public abstract class Player extends GameObject {
 
             keyLocker.lockKey(EARTH_KEY);
             playerBuildPlatform();
-            earthCoolDown = 180;
+            earthCoolDown = 120;
             earthAnimationTimer = 15;
 
             ((Cat) this).playEarthAnimation();

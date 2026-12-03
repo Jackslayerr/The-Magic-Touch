@@ -549,6 +549,87 @@ public class LevelFourMap extends Map {
     public ArrayList<NPC> loadNPCs() {
         ArrayList<NPC> npcs = new ArrayList<>();
 
+        Sign sign1 = new Sign(
+                getMapTile(5, 76).getLocation().subtractY(13),
+                "You have now gained the Earth Hand!"
+                + "\n" + "Press V to make a platform underneath you!"
+        );
+
+        npcs.add(sign1);
+
+        Sign sign2 = new Sign(
+                getMapTile(17,76 ).getLocation().subtractY(13),
+                "Hmmm none of our elements beat rock...."
+                + "\n" + "If only there was a way to knock the rock back at him"
+        );
+
+        npcs.add(sign2);
+
+        Sign sign3 = new Sign(
+                getMapTile(44, 72).getLocation().subtractY(13),
+                "Watch out for the rolling log!"
+        );
+
+        npcs.add(sign3);
+
+        Sign sign6 = new Sign(
+                getMapTile(58, 72).getLocation().subtractY(13),
+                "This plant looks like it needs a little water"
+        );
+
+        npcs.add(sign6);
+
+        Sign sign4 = new Sign(
+                getMapTile(65,66 ).getLocation().subtractY(13),
+                "Watch out for the mud on the ground!"
+                + "\n" + "If you step in it, your feet will be stuck" + "\n" + "and you can't jump free!"
+        );
+
+        npcs.add(sign4);
+
+        Sign sign5 = new Sign(
+                getMapTile(83, 66).getLocation().subtractY(13),
+                "We need to get through the vine."
+                        + "\n" + "But be careful, the Maw Plants on the other side"
+                + "\n" + "can't be beaten."
+
+        );
+
+        npcs.add(sign5);
+
+        Sign sign7 = new Sign(
+                getMapTile(105,53 ).getLocation().subtractY(13),
+                "This battery could use a charge"
+        );
+
+        npcs.add(sign7);
+
+        Sign sign8 = new Sign(
+                getMapTile(130,33 ).getLocation().subtractY(13),
+                "Watch out for the Spore Plants above!"
+                        + "\n" + "They take 3 hits before they burn up"
+        );
+
+        npcs.add(sign8);
+
+        Sign sign9 = new Sign(
+                getMapTile(186, 58).getLocation().subtractY(13),
+                "RUNNN!!!!!!!"
+                        + "\n" + "GIANT LOG!!!!"
+        );
+
+        npcs.add(sign9);
+
+        Sign sign10 = new Sign(
+                getMapTile(282,58 ).getLocation().subtractY(13),
+                "WOW... That was crazy..."
+                        + "\n" + "Who would gigant-ofy that log?"
+                        + "\n" + "This is the work of pure evil."
+        );
+
+        npcs.add(sign10);
+
+
         Torch torch15 = new Torch(
                 getMapTile(91, 60).getLocation().subtractY(13),
                 15
