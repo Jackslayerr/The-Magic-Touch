@@ -34,6 +34,11 @@ public class MawtrapHorizontalSpawner extends EnhancedMapTile {
 
         this.facesRight = facesRight;
 
+        // This is a solid block, so it must keep colliding even when it is far from
+        // the camera. Otherwise enemies (like the wheel) pass through it while it is
+        // inactive and end up stuck inside it and the wall behind it.
+        setIsUpdateOffScreen(true);
+
         updateCurrentFrame();
     }
 

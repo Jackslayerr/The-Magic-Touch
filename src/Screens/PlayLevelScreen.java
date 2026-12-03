@@ -112,6 +112,12 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
             case 3:
                 backgroundMusic.loadMusic("/Audio/SHEEP_ANTHEM.wav");
                 break;
+            case 4:
+                backgroundMusic.loadMusic("/Audio/Density.wav");
+                break;
+            case 5:
+                backgroundMusic.loadMusic("/Audio/RealMagic.wav");
+                break;
             default:
                 backgroundMusic.loadMusic("/Audio/The_Magic_Touch.wav");
                 break;

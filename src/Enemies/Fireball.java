@@ -48,6 +48,7 @@ public class Fireball extends Enemy {
 
         hitSound = new SoundEffect();
         hitSound.load("/Audio/FIREBALL_HIT_THING.wav");
+        hitSound.play();
 
         if (direction == Direction.LEFT) {
             currentAnimationName = fromPlayer ? "LEFT" : "LEFT_LAVA";
@@ -109,7 +110,9 @@ public class Fireball extends Enemy {
                             || enemy instanceof badOrb
                             || enemy instanceof StoneGolem
                             || enemy instanceof Mawtrap
-                            || enemy instanceof MawtrapHorizontal) {
+                            || enemy instanceof MawtrapHorizontal
+                            || enemy instanceof WheelEnemy
+                            || enemy instanceof GiantWheelEnemy) {
 
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;
@@ -151,7 +154,9 @@ public class Fireball extends Enemy {
                             || enemy instanceof ElectricZap
                             || enemy instanceof badOrb
                             || enemy instanceof purpleFireball
-                            || enemy instanceof Maldor) {
+                            || enemy instanceof Maldor
+                            || enemy instanceof ElectricZapDown
+                            || enemy instanceof GiantWheelEnemy) {
 
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;

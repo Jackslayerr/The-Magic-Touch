@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import Builders.FrameBuilder;
 import Engine.GraphicsHandler;
 import Engine.ImageLoader;
+import GameObject.Rectangle;
 import GameObject.SpriteSheet;
 import Utils.*;
 import Level.*;
@@ -86,6 +87,22 @@ public class Trigger extends EnhancedMapTile {
 
             SnowballLauncher snowballLauncher2 = new SnowballLauncher(map.getMapTile(152, 22).getLocation().subtractX(16), true);
             map.addEnhancedMapTile(snowballLauncher2);
+
+            triggered = true;
+        } else if (id == 4) {
+            Puzzle.getRidOfTiles(156, 158, 39, 39, map);
+
+            VerticalMovingPlatform vmp2 = new VerticalMovingPlatform(
+                ImageLoader.load("GrassMovingPlatform.png"),
+                map.getMapTile(155, 39).getLocation().subtractX(-48),
+                map.getMapTile(155, 47).getLocation().subtractX(-48),
+                TileType.JUMP_THROUGH_PLATFORM,
+                3,
+                new Rectangle(0, 0, 48, 4),
+                Direction.DOWN
+            );
+            map.addEnhancedMapTile(vmp2);
+
 
             triggered = true;
         }

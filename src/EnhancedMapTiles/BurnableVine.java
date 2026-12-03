@@ -16,6 +16,8 @@ public class BurnableVine extends EnhancedMapTile {
 
     public BurnableVine(Point location) {
         super(location.x, location.y, new SpriteSheet(ImageLoader.load("BurnableVine.png"), 32, 96), TileType.NOT_PASSABLE);
+        setIsUpdateOffScreen(true);
+
     }
 
     @Override

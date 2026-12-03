@@ -42,6 +42,7 @@ public class SporePlant extends Enemy {
                 ),
                 "IDLE");
 
+        canBePushed = false;
         initialize();
     }
 

@@ -48,6 +48,17 @@ public class MawtrapHorizontal extends Enemy {
         this.facesRight = facesRight;
         canBePushed = false;
 
+        // loadAnimations() runs inside the parent constructor, before facesRight
+        // is assigned, so the flip has to be applied here instead.
+        // Roots stay against the spawner: unflipped when growing right,
+        // flipped when growing left.
+        ImageEffect effect = facesRight ? ImageEffect.NONE : ImageEffect.FLIP_HORIZONTAL;
+        for (Frame[] frames : animations.values()) {
+            for (Frame frame : frames) {
+                frame.setImageEffect(effect);
+            }
+        }
+
         initialize();
     }
 
@@ -94,16 +105,11 @@ public class MawtrapHorizontal extends Enemy {
             FRAME_HEIGHT
         );
 
-        FrameBuilder builder = new FrameBuilder(image, duration)
+        // The left/right flip is applied in the constructor.
+        return new FrameBuilder(image, duration)
             .withScale(SCALE)
-            .withBounds(6, 2, 84, 32);
-
-        // Flip so the roots face the spawner
-        if (!facesRight) {
-            builder.withImageEffect(ImageEffect.FLIP_HORIZONTAL);
-        }
-
-        return builder.build();
+            .withBounds(6, 2, 84, 32)
+            .build();
     }
 
     @Override

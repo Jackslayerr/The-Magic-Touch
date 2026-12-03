@@ -24,7 +24,7 @@ public class MudTile extends EnhancedMapTile {
     public void update(Player player) {
         super.update(player);
         if (player.touching(this) ||  player.intersects(this)) {
-            player.playerJumping(0);
+            player.playerJumping(0, false);
         }
     }
 

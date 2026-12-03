@@ -525,6 +525,32 @@ public class JungleTileset extends Tileset {
 
         mapTiles.add(leavesMiddleBottomTile);
 
+        Frame bossBridgeFrame = new FrameBuilder(getSubImage(10, 0))
+                .withScale(tileScale)
+                .build();
+
+        MapTileBuilder bossBridgeTile = new MapTileBuilder(bossBridgeFrame)
+                .withTileType(TileType.NOT_PASSABLE);
+
+        mapTiles.add(bossBridgeTile);
+
+        Frame bossTopFrame = new FrameBuilder(getSubImage(10, 1))
+                .withScale(tileScale)
+                .build();
+
+        MapTileBuilder bossTopTile = new MapTileBuilder(bossTopFrame)
+                .withTileType(TileType.NOT_PASSABLE);
+
+        mapTiles.add(bossTopTile);
+
+        Frame bossBlockFrame = new FrameBuilder(getSubImage(10, 2))
+                .withScale(tileScale)
+                .build();
+
+        MapTileBuilder bossBlockTile = new MapTileBuilder(bossBlockFrame)
+                .withTileType(TileType.NOT_PASSABLE);
+
+        mapTiles.add(bossBlockTile);
 
         return mapTiles;
     }
