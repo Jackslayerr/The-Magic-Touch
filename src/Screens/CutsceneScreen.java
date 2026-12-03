@@ -584,6 +584,10 @@ public class CutsceneScreen extends Screen {
     // ==========================================
 
     private void startLevel() {
-        screenCoordinator.setGameState(GameState.LEVEL);
+        if (currentLevel >= 6) {
+            screenCoordinator.setGameState(GameState.CREDITS);
+        } else {
+            screenCoordinator.setGameState(GameState.LEVEL);
+        }
     }
 }

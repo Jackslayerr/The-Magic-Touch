@@ -22,7 +22,7 @@ public class Cat extends Player {
         super(new SpriteSheet(ImageLoader.load("characterSpriteSheet.png"), 140, 140), x, y, "STAND_RIGHT");
         gravity = .5f;
         terminalVelocityY = 6f;
-        jumpHeight = 10.3f;
+        jumpHeight = 10.9f;
         jumpDegrade = .5f;
         walkSpeed = 3.3f;
         momentumYIncrease = .5f;

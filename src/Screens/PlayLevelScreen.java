@@ -34,7 +34,7 @@ public class PlayLevelScreen extends Screen implements PlayerListener {
     protected LevelLoseScreen levelLoseScreen;
 
     protected int currentLevel = 1;
-    protected static int totalLevels = 5;
+    protected static int totalLevels = 6;
 
     // Background music
     private BackgroundMusic backgroundMusic;

@@ -5,6 +5,7 @@ import Engine.*;
 import Game.GameState;
 import Game.ScreenCoordinator;
 import Level.Map;
+import Utils.CheckpointManager;
 import SpriteFont.SpriteFont;
 
 import java.awt.*;
@@ -80,7 +81,10 @@ public class CreditsScreen extends Screen {
         // Return to main menu when SPACE is pressed
         if (!keyLocker.isKeyLocked(Key.SPACE)
                 && Keyboard.isKeyDown(Key.SPACE)) {
-
+            
+            // Start over: next "Play Game" begins at level 1 with the level 1 spawn
+            CheckpointManager.reset();
+            screenCoordinator.setDestinationLevel(1);
             screenCoordinator.setGameState(GameState.MENU);
         }
     }

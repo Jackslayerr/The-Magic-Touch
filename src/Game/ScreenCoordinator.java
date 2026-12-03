@@ -40,12 +40,22 @@ public class ScreenCoordinator extends Screen {
         return gameState;
     }
 
+    private boolean musicPlaying = true;
+
     public void setGameState(GameState gameState) {
         this.gameState = gameState;
 
-        // when starting an actual level, stop the music
         if (gameState == GameState.LEVEL && backgroundMusic != null) {
             backgroundMusic.stop();
+            musicPlaying = false;
+        }
+
+        if (gameState == GameState.MENU && !musicPlaying) {
+            backgroundMusic = new BackgroundMusic();
+            backgroundMusic.loadMusic("/Audio/The_Magic_Touch.wav");
+            backgroundMusic.play();
+            backgroundMusic.loop();
+            musicPlaying = true;
         }
     }
 
@@ -53,7 +63,7 @@ public class ScreenCoordinator extends Screen {
     public void initialize(Map level, String backgroundImageFile) {
         this.level = level;
         this.backgroundImageFile = backgroundImageFile;
-        this.destinationLevel = 5;
+        this.destinationLevel = 1;
         this.previousGameState = null;
         this.gameState = GameState.MENU;
 

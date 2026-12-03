@@ -32,13 +32,14 @@ public class LevelClearedScreen extends Screen {
                 return "level-cleared-level2.png";
 
             case 3:
-                return "level-cleared-level1.png";
+                CheckpointManager.setIndex(6);
+                return "level-cleared-level3.png";
 
             case 4:
-                return "level-cleared-level1.png";
+                return "level-cleared-level4.png";
 
             case 5:
-                return "level-cleared-level1.png";
+                return "level-cleared-level5.png";
 
             default:
                 return "level-cleared-level1.png";

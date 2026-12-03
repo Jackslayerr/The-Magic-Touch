@@ -2,7 +2,8 @@ package Level;
 
 import Builders.FrameBuilder;
 import Enemies.WaveAttack;
-import Engine.ImageLoader;
+import 
+Engine.ImageLoader;
 import Engine.Key;
 import Engine.KeyLocker;
 import Engine.Keyboard;
@@ -551,6 +552,13 @@ public abstract class Player extends GameObject {
         levelState = LevelState.LEVEL_COMPLETED;
     }
 
+    public void completeLevelInstantly() {
+    levelState = LevelState.LEVEL_COMPLETED;
+    for (PlayerListener listener : listeners) {
+        listener.onLevelCompleted();
+    }
+}
+
     public void updateLevelCompleted() {
         if (airGroundState != AirGroundState.GROUND &&
             map.getCamera().containsDraw(this)) {
@@ -752,11 +760,11 @@ public abstract class Player extends GameObject {
 
         if (Keyboard.isKeyDown(EARTH_KEY) &&
             !keyLocker.isKeyLocked(EARTH_KEY) &&
-            earthCoolDown == 0 && currentLevel >= 0) {
+            earthCoolDown == 0 && currentLevel >= 4) {
 
             keyLocker.lockKey(EARTH_KEY);
             playerBuildPlatform();
-            earthCoolDown = 120;
+            earthCoolDown = 150;
             earthAnimationTimer = 15;
 
             ((Cat) this).playEarthAnimation();

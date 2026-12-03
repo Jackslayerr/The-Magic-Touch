@@ -6,6 +6,7 @@ import NPCs.*;
 import Enemies.*;
 import EnhancedMapTiles.*;
 import Tilesets.JungleTileset;
+import Utils.CheckpointManager;
 import Utils.Direction;
 import Utils.Point;
 
@@ -16,8 +17,13 @@ public class LevelFourMap extends Map {
     public LevelFourMap() {
         super("level_four_map.txt", new JungleTileset());
 
-        //actual
-        this.playerStartPosition = getMapTile(1, 76).getLocation();
+        // Level 4 uses checkpoint indexes 6 (start) through 9. If we arrive here with an index
+        // from another level (or a stale one), fall back to the level 4 start.
+        int index = CheckpointManager.getIndex();
+        if (index < 6 || index > 9) {
+            CheckpointManager.setIndex(6);
+        }
+        this.playerStartPosition = CheckpointManager.getInstance().getCheckPoint();
 
         //test
         //this.playerStartPosition = getMapTile(180,57).getLocation();
@@ -537,6 +543,16 @@ public class LevelFourMap extends Map {
 
         enhancedMapTiles.add(battery7);
 
+
+        // Checkpoint flags (the tile above the ground; respawn point is one tile in front, see CheckpointManager)
+        Checkpoint checkpoint1 = new Checkpoint(getMapTile(66, 66).getLocation().subtractY(72), 16, 16, this, 7);
+        enhancedMapTiles.add(checkpoint1);
+
+        Checkpoint checkpoint2 = new Checkpoint(getMapTile(127, 33).getLocation().subtractY(72), 16, 16, this, 8);
+        enhancedMapTiles.add(checkpoint2);
+
+        Checkpoint checkpoint3 = new Checkpoint(getMapTile(188, 58).getLocation().subtractY(72), 16, 16, this, 9);
+        enhancedMapTiles.add(checkpoint3);
 
         //end sequence
         LevelFourEnd levelFourEnd = new LevelFourEnd(getMapTile(280, 58).getLocation());
