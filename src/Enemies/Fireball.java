@@ -26,13 +26,13 @@ import NPCs.Torch;
 // It travels in a straight line along the x-axis and disappears after a set time.
 public class Fireball extends Enemy {
 
-    private float movementSpeed;
-    private int existenceFrames;
-    private boolean fromPlayer;
-    private Direction direction;
+    public float movementSpeed;
+    public int existenceFrames;
+    public boolean fromPlayer;
+    public Direction direction;
     ArrayList<Enemy> enemies;
     ArrayList<NPC> npcs;
-    private SoundEffect hitSound;
+    public SoundEffect hitSound;
 
     public Fireball(Point location, float movementSpeed, int existenceFrames,
                     boolean fromPlayer, Direction direction) {
@@ -149,7 +149,9 @@ public class Fireball extends Enemy {
                             || enemy instanceof SnowBallBoss
                             || enemy instanceof LavaSlime
                             || enemy instanceof ElectricZap
-                            || enemy instanceof badOrb) {
+                            || enemy instanceof badOrb
+                            || enemy instanceof purpleFireball
+                            || enemy instanceof Maldor) {
 
                         this.setMapEntityStatus(MapEntityStatus.REMOVED);
                         break;

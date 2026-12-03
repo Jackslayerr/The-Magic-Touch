@@ -24,4 +24,19 @@ public class Puzzle {
         }
 
     }
+    public static Direction randomDirection() {
+        int randomDirection = (int)(Math.floor(Math.random() * 4) + 1);
+        switch (randomDirection) {
+            case 1:
+                return Direction.RIGHT;
+            case 2:
+                return Direction.LEFT;
+            case 3:
+                return Direction.UP;
+            case 4:
+                return Direction.DOWN;
+            default:
+                return Direction.RIGHT;
+        }
+    }
 }

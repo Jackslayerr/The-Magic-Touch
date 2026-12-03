@@ -22,6 +22,8 @@ public class LevelFiveMap extends Map {
     @Override
     public ArrayList<Enemy> loadEnemies() {
         ArrayList<Enemy> enemies = new ArrayList<>();
+        Maldor maldor = new Maldor(getMapTile(8, 190).getLocation(), Direction.LEFT);
+        enemies.add(maldor);
 
         return enemies;
     }
@@ -32,6 +34,8 @@ public class LevelFiveMap extends Map {
 
         FloorSpikes floorSpikes = new FloorSpikes(getMapTile(8, 198).getLocation());
         enhancedMapTiles.add(floorSpikes);
+
+        
         return enhancedMapTiles;
     }
 

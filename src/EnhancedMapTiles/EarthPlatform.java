@@ -5,6 +5,7 @@ import Engine.ImageLoader;
 import GameObject.Frame;
 import GameObject.SpriteSheet;
 import Level.EnhancedMapTile;
+import Level.MapEntityStatus;
 import Level.Player;
 import Level.TileType;
 import Utils.Point;
@@ -28,6 +29,7 @@ public class EarthPlatform extends EnhancedMapTile {
             timer++;
             if (timer >= breakAt){
                 tileType = TileType.PASSABLE;
+                setMapEntityStatus(MapEntityStatus.REMOVED);
             }
     }
 
