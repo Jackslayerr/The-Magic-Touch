@@ -25,7 +25,7 @@ public class ScreenCoordinator extends Screen {
     protected Map level;
     protected String backgroundImageFile;
 
-    protected int destinationLevel = 1;
+    protected int destinationLevel = 5;
     protected BackgroundMusic backgroundMusic;
 
     public int getDestinationLevel() {
