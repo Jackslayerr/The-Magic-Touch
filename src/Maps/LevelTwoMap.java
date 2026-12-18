@@ -18,6 +18,7 @@ import EnhancedMapTiles.VerticalMovingPlatform;
 import GameObject.Rectangle;
 import Tilesets.IceCaveTileset;
 import Utils.CheckpointManager;
+import EnhancedMapTiles.Checkpoint;
 import Utils.Direction;
 
 import java.util.ArrayList;
@@ -436,6 +437,15 @@ public class LevelTwoMap extends Map {
 
         Trigger trigger2 = new Trigger(getMapTile(153, 24).getLocation(), 3, 0, 0, 240, 16, this);
         enhancedMapTiles.add(trigger2);
+
+        Checkpoint checkpoint1 = new Checkpoint(getMapTile(84, 54).getLocation().subtractY(-24), 138, 248, this, 10);
+        enhancedMapTiles.add(checkpoint1);
+
+        Checkpoint checkpoint2 = new Checkpoint(getMapTile(122, 54).getLocation().subtractY(-24), 138, 248, this, 11);
+        enhancedMapTiles.add(checkpoint2);
+
+        Checkpoint checkpoint3 = new Checkpoint(getMapTile(178, 47).getLocation().subtractY(-24), 138, 248, this, 12);
+        enhancedMapTiles.add(checkpoint3);
 
         return enhancedMapTiles;
     }

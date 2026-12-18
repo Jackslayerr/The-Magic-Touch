@@ -7,7 +7,7 @@ public class CheckpointManager {
     ArrayList<Point> checkPointLists = new ArrayList<>();
     // Change This For Testing
 
-    static int currentIndex = 0;
+    static int currentIndex = 2;
 
     private CheckpointManager() {
         checkPointLists.add(new Point(144.0f, 768.0f)); // Level 1 Start, Index 0
@@ -20,6 +20,9 @@ public class CheckpointManager {
         checkPointLists.add(new Point(3216.0f, 3168.0f)); // Level 4 Checkpoint 1 (flag at tile 66,66 -> tile 67,66), Index 7
         checkPointLists.add(new Point(6144.0f, 1584.0f)); // Level 4 Checkpoint 2 (flag at tile 127,33 -> tile 128,33), Index 8
         checkPointLists.add(new Point(9072.0f, 2784.0f)); // Level 4 Checkpoint 3 (flag at tile 188,58 -> tile 189,58), Index 9
+        checkPointLists.add(new Point(4080.0f, 2688.0f)); // Level 2 Checkpoint 1 (flag at tile 84,54 -> spawn tile 85,56), Index 10
+        checkPointLists.add(new Point(5904.0f, 2688.0f)); // Level 2 Checkpoint 2 (flag at tile 122,54 -> spawn tile 123,56), Index 11
+        checkPointLists.add(new Point(8592.0f, 2352.0f)); // Level 2 Checkpoint 3 (flag at tile 178,47 -> spawn tile 179,49), Index 12
     }
     public static CheckpointManager getInstance() {
         return instance;
